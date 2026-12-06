@@ -2,9 +2,9 @@
 // static files are served from cache and refreshed in the background.
 // Cache names start with "vidledger-" because every project on this github.io
 // account shares one origin; we only ever delete our own caches.
-const CACHE = 'vidledger-v1.0.0';
+const CACHE = 'vidledger-v1.1.0';
 const SHELL = [
-  './', 'index.html', 'styles.css', 'app.js', 'theme-init.js',
+  './', 'index.html', 'styles.css', 'app.js', 'theme-init.js', 'suite-client.js',
   'manifest.webmanifest', 'js/charts.js', 'js/core.js', 'js/dom.js', 'js/exporter.js',
   'js/format.js', 'js/github.js', 'js/links.js', 'js/md.js', 'js/merge.js',
   'js/model.js', 'js/remote.js', 'js/srs.js', 'js/store.js', 'js/ui.js',

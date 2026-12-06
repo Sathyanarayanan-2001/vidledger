@@ -8,7 +8,7 @@ import { toast, field, setFieldError } from '../ui.js';
 export function viewConnect() {
   const repo = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', placeholder: 'owner/vidledger-data', value: S.conn ? S.conn.repo : '' });
   const token = h('input', { type: 'password', autocomplete: 'off', spellcheck: 'false', placeholder: 'github_pat_…' });
-  const remember = h('input', { type: 'checkbox', checked: true, id: 'remember' });
+  const remember = h('input', { type: 'checkbox', checked: false, id: 'remember' });
   const status = h('p', { class: 'muted small', role: 'status' });
   const submit = h('button', { type: 'submit', class: 'btn primary', text: 'Connect' });
   const form = h('form', {
@@ -40,7 +40,7 @@ export function viewConnect() {
   field('Repository', repo, { hint: 'The private data repository, as owner/name.' }),
   field('Fine-grained token', token, { hint: 'Only this repository. Permissions: Contents read and write; Actions read and write.' }),
   h('div', { class: 'check' }, remember, h('label', { for: 'remember', text: 'Remember on this device' })),
-  h('p', { class: 'hint', text: 'Untick on a shared computer: the token is then forgotten when you close the tab.' }),
+  h('p', { class: 'hint', text: 'Unticked, the token is forgotten when you close this window. Ticked, it stays in this browser, where your other apps on this site could also read it.' }),
   h('div', { class: 'row' }, submit, h('a', { href: '#/guide', class: 'btn ghost', text: 'How to set this up' })),
   status);
   const demo = h('div', { class: 'card stack' },

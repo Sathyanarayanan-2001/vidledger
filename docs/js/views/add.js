@@ -10,6 +10,12 @@ import { pageHead, banners } from './common.js';
 
 let draft = '';
 
+// Text from the Hub, the share sheet or ?add= lands in the box; the person still presses Add.
+export function prefillAdd(text) {
+  const t = String(text || '').trim();
+  if (t && !draft.includes(t)) draft = draft.trim() ? `${draft.trim()}\n${t}` : t;
+}
+
 export function viewAdd() {
   const page = h('div', { class: 'page narrow' });
   page.append(pageHead('Add videos', 'Paste links in any form, one per line or all mixed together. Playlist links work too.'));

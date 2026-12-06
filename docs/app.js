@@ -10,7 +10,7 @@ import {
   S, VERSION, loadConnection, startRemote, loadCached, refresh, reindex, resumeFollow, pending, processNow, resetDemo,
 } from './js/core.js';
 import { viewHome } from './js/views/home.js';
-import { viewAdd } from './js/views/add.js';
+import { viewAdd, prefillAdd } from './js/views/add.js';
 import { viewDecide } from './js/views/decide.js';
 import { viewLibrary } from './js/views/library.js';
 import { viewVideo } from './js/views/video.js';
@@ -129,6 +129,17 @@ function render() {
 S.render = render;
 S.renderChrome = renderChrome;
 
+let lastStatus = '';
+function suiteStatus() {
+  if (!S.conn && !S.demo) return;
+  let due = 0;
+  try { due = dueCount().due; } catch { return; } // cards not loaded yet
+  const line = due ? `${due} card${due === 1 ? '' : 's'} due` : 'No cards due';
+  if (line === lastStatus) return;
+  lastStatus = line;
+  window.Suite.status('vidledger', { line, badge: due || null, tone: due ? 'due' : 'ok', href: '#/revise' });
+}
+
 async function init() {
   loadConnection();
   if (S.conn) {
@@ -146,6 +157,17 @@ async function init() {
   });
   await loadCached();
   render();
+  // Hub (backlog VL-1 to VL-3): Ctrl+K, ?add= / share-sheet launches into the Add box, and a status line.
+  if (window.Suite) {
+    window.Suite.installPalette();
+    window.Suite.takeLaunch('vidledger', ({ kind, text }) => {
+      if (kind !== 'add' && kind !== 'share') return;
+      prefillAdd(text);
+      if (location.hash === '#/add') render(); else location.hash = '#/add';
+    });
+    suiteStatus();
+    S.records.onChange(suiteStatus);
+  }
   $('#theme-btn').addEventListener('click', () => {
     const dark = document.documentElement.getAttribute('data-theme') === 'dark'
       || (!document.documentElement.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
