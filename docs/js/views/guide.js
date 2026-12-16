@@ -57,7 +57,7 @@ export function viewGuide() {
       h('ul', { class: 'bullets' },
         h('li', {}, 'Your library, notes and progress live only in your private repository.'),
         h('li', {}, 'This page talks only to api.github.com (and YouTube for thumbnails and the player). No analytics, no other servers.'),
-        h('li', {}, 'Your token stays in this browser. Untick "Remember on this device" on a shared computer.'),
+        h('li', {}, 'Your token stays in this browser. By default it is forgotten when you close the window; tick "Remember on this device" to keep it, knowing your other apps on this site share the browser storage.'),
         h('li', {}, 'Videos are sent to Gemini by link only; nothing is downloaded. ', externalLink('https://ai.google.dev/gemini-api/terms', 'Gemini API terms')))),
     h('section', { class: 'card stack', id: 'vars' }, h('h2', { text: 'Optional settings (repository variables)' }),
       dataTable(['Variable', 'Default', 'What it does'], [

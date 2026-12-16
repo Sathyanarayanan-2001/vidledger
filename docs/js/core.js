@@ -9,7 +9,7 @@ import { schedule } from './srs.js';
 import { deviceTimeZone, ymd } from './format.js';
 import { toast } from './ui.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 export const RELEASE_DATE = '26/11/2026';
 
 export const S = {

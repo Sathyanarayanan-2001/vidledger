@@ -180,3 +180,33 @@ def test_connected_flow_saves_records_and_starts_agent(browser, base_url):
     assert "Loading the new library" in page.locator("#view").inner_text()
     assert page.errors == []
     page.context.close()
+
+
+def test_share_target_fills_add_box_and_writes_hub_status(browser, base_url):
+    """Hub backlog VL-1 to VL-3: an Android share (GET ?text=) lands in the Add box and waits for a click."""
+    page = open_page(browser, base_url)
+    start_demo(page, base_url)
+    page.goto(base_url + "?title=&text=" + "https%3A%2F%2Fyoutu.be%2FdQw4w9WgXcQ")
+    page.wait_for_selector("textarea")
+    assert page.evaluate("location.hash") == "#/add"
+    assert page.evaluate("location.search") == ""  # dropped, so a reload cannot repeat it
+    assert page.locator("textarea").input_value() == "https://youtu.be/dQw4w9WgXcQ"
+    page.wait_for_selector("text=1 new video")
+    status = page.evaluate("JSON.parse(localStorage.getItem('suite:v1:status:vidledger'))")
+    assert status["href"] == "#/revise" and status["line"].endswith(("due", "No cards due"))
+    page.keyboard.press("Control+K")
+    page.wait_for_selector("#suite-palette-list li")
+    page.keyboard.type("https://youtu.be/abcdefghijk")
+    assert page.locator("#suite-palette-list li span").first.inner_text() == "Add video to VidLedger"
+    page.keyboard.press("Enter")
+    page.wait_for_function("() => document.querySelector('textarea') && document.querySelector('textarea').value.includes('abcdefghijk')", timeout=5000)
+    assert page.errors == []
+    page.context.close()
+
+
+def test_token_is_not_remembered_by_default(browser, base_url):
+    """Hub backlog VL-5: the Connect form keeps the token for this window only unless ticked."""
+    page = open_page(browser, base_url)
+    page.goto(base_url + "#/connect")
+    assert page.locator("#remember").is_checked() is False
+    page.context.close()
